@@ -35,8 +35,8 @@ import { LocalizedLink } from '~/utils/localizedLink/localizedLink';
 export function meta({ params }: Route.MetaArgs) {
   const locale = params?.locale === 'en' ? 'en' : 'hr';
   return getMultilingualMeta(
-    "", 
-    m.home_meta_title({}, { locale }), 
+    "",
+    m.home_meta_title({}, { locale }),
     m.home_meta_desc({}, { locale }),
     m.home_meta_keywords({}, { locale }),
     locale
@@ -89,11 +89,11 @@ export default function Home() {
     const handleScroll = () => {
       const reveals = document.querySelectorAll('.reveal-on-scroll');
       const windowHeight = window.innerHeight;
-      
+
       reveals.forEach(element => {
         const elementTop = element.getBoundingClientRect().top;
         const elementVisible = 150;
-        
+
         if (elementTop < windowHeight - elementVisible) {
           element.classList.remove('opacity-0', 'translate-y-12');
           element.classList.add('opacity-100', 'translate-y-0');
@@ -102,11 +102,11 @@ export default function Home() {
     };
 
     const handleMouseMove = (e: MouseEvent) => {
-      if (window.innerWidth < 768) return; 
-      
+      if (window.innerWidth < 768) return;
+
       const mouseX = e.clientX / window.innerWidth;
       const mouseY = e.clientY / window.innerHeight;
-      
+
       floatingElementsRef.current.forEach((el, index) => {
         if (el) {
           const speed = (index + 1) * 20;
@@ -127,10 +127,10 @@ export default function Home() {
     };
   }, []);
 
-    const currentLang = getLocale();
+  const currentLang = getLocale();
 
-  const currentHomeUrl = currentLang === 'en' 
-    ? 'https://djvrana.com/en/' 
+  const currentHomeUrl = currentLang === 'en'
+    ? 'https://djvrana.com/en/'
     : 'https://djvrana.com/';
 
   const localityTranslated = currentLang === 'en' ? 'Zagreb' : 'Zagreb';
@@ -161,13 +161,13 @@ export default function Home() {
 
   return (
     <main className="overflow-x-hidden">
-      <script 
-        type="application/ld+json" 
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} 
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
       <Navbar currentPage={currentPage} onNavigate={handleNavigate} />
-      
-       <section className="hero relative overflow-hidden">
+
+      <section className="hero relative overflow-hidden">
         <div className="hero-wrapper relative isolate min-h-[100svh]">
           <div className="hero-bg-img relative min-h-[100svh] overflow-hidden flex flex-col items-center justify-center pt-24 md:pt-32 px-4 pb-20 font-sans">
             <SectionBackground variant="hero" pattern="none" intensity="high" />
@@ -187,20 +187,20 @@ export default function Home() {
                 <p className="text-base sm:text-lg md:text-[1.1rem] text-[#a1a1aa] max-w-2xl mb-8 md:mb-10 mt-6 md:mt-6 leading-relaxed px-2">
                   {m.home_hero_desc()}
                 </p>
-                
+
                 <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 mt-2 w-full px-4 sm:px-0">
-                  <Link 
-                    to="/kontakt" 
+                  <Link
+                    to="/kontakt"
                     className="inline-flex justify-center items-center px-8 py-4 text-sm md:text-base font-extrabold tracking-widest bg-gradient-to-r from-[color:var(--color-accent-gold)] to-[#ffdf73] text-black rounded-full hover:scale-[1.02] transition-transform duration-300 uppercase shadow-[0_0_20px_rgba(212,175,55,0.3)] w-full sm:w-auto"
                   >
                     {m.home_hero_btn_quote()}
                   </Link>
-                  <button 
+                  <button
                     onClick={() => {
-                        const aboutSection = document.querySelector('.about');
-                        if (aboutSection) {
-                          aboutSection.scrollIntoView({ behavior: 'smooth' });
-                        }
+                      const aboutSection = document.querySelector('.about');
+                      if (aboutSection) {
+                        aboutSection.scrollIntoView({ behavior: 'smooth' });
+                      }
                     }}
                     className="inline-flex justify-center items-center px-8 py-4 text-sm md:text-base font-extrabold tracking-widest bg-white/5 border border-white/10 text-white rounded-full hover:bg-white/10 transition-colors duration-300 uppercase w-full sm:w-auto"
                   >
@@ -218,19 +218,19 @@ export default function Home() {
       <section className="about relative overflow-hidden">
         <div className="relative">
           <SectionBackground variant="about" />
-          
+
           <div className="container relative min-h-screen flex items-center justify-center py-[60px] sm:py-[80px] px-4 sm:px-6 text-white font-sans mx-auto z-10">
             <div className="relative z-10 max-w-[1200px] w-full grid grid-cols-1 lg:grid-cols-[1fr_1.2fr] gap-[40px] lg:gap-[80px] items-center text-center lg:text-left">
-              
+
               <div className="relative max-w-[350px] sm:max-w-[450px] lg:max-w-none w-full mx-auto lg:mx-0">
                 <div className="relative p-2 bg-gradient-to-br from-[#d4af37] to-[#8b7355] rounded-[20px] animate-frame-glow">
                   <div className="bg-[#1a1a1a] rounded-[16px] overflow-hidden relative">
-                    <img 
-                      src={aboutImg} 
-                      alt={m.home_about_img_alt()} 
+                    <img
+                      src={aboutImg}
+                      alt={m.home_about_img_alt()}
                       className="w-full h-auto block aspect-[3/4] object-cover"
                     />
-                    
+
                     <div className="absolute inset-0 bg-gradient-to-t from-[rgba(10,10,10,0.8)] to-transparent to-[60%] flex items-end justify-center lg:justify-start p-[20px] sm:p-[30px]">
                       <div className="flex gap-[10px] sm:gap-[15px]">
                         <Link to="https://www.instagram.com/ivan.vranesa/" target='blank' rel="noopener noreferrer" className="w-[40px] sm:w-[45px] h-[40px] sm:h-[45px] rounded-full bg-[rgba(212,175,55,0.15)] border border-[rgba(212,175,55,0.2)] flex items-center justify-center text-[#d4af37] text-[18px] sm:text-[20px] transition-all duration-300 backdrop-blur-[10px] hover:bg-[#d4af37] hover:text-[#0a0a0a] hover:-translate-y-[3px]" aria-label="Instagram">
@@ -256,15 +256,15 @@ export default function Home() {
                   <span className="inline-block text-[10px] sm:text-[12px] tracking-[3px] uppercase text-[#d4af37] font-semibold mb-[20px] py-[8px] px-[20px] bg-[rgba(212,175,55,0.1)] border border-[rgba(212,175,55,0.2)] rounded-[30px]">
                     {m.home_about_badge()}
                   </span>
-                  
+
                   <h2 className="text-[2rem] sm:text-[2.8rem] lg:text-[3.5rem] font-bold leading-[1.1] mb-[15px] sm:mb-[20px] bg-gradient-to-br from-[#ffffff] to-[#d4af37] text-transparent bg-clip-text">
                     {m.home_about_title()}
                   </h2>
-                  
+
                   <p className="text-[1rem] sm:text-[1.3rem] lg:text-[1.5rem] text-[#cccccc] mb-[20px] sm:mb-[30px] font-light">
                     {m.home_about_subtitle()}
                   </p>
-                  
+
                   <p className="text-[0.95rem] sm:text-[1rem] lg:text-[1.1rem] leading-[1.7] sm:leading-[1.8] text-[#cccccc] mb-[30px] sm:mb-[35px] text-justify sm:text-left px-2 sm:px-0">
                     {m.home_about_desc()}
                   </p>
@@ -298,7 +298,7 @@ export default function Home() {
 
       <section className="services relative py-20 sm:py-30 overflow-hidden">
         <SectionBackground variant="services" />
-        
+
         <div className="container px-4 sm:px-6 mx-auto relative z-10">
           <header className="mx-auto max-w-2xl text-center section-header scroll-animate px-4">
             <p className="section-subtitle">{m.home_services_subtitle()}</p>
@@ -332,10 +332,10 @@ export default function Home() {
             </div>
             <div className="mx-auto flex items-center justify-center gap-2.5 mt-4 text-sm leading-relaxed text-white/70 md:text-base">
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" className="w-5 h-5 shrink-0">
-                <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
-                <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
-                <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
-                <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+                <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z" />
+                <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z" />
+                <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z" />
+                <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z" />
               </svg>
               <span>{m.home_reviews_desc()}</span>
             </div>
@@ -343,7 +343,7 @@ export default function Home() {
 
           <div className='flex flex-wrap justify-center gap-6 md:gap-8 max-w-7xl mx-auto'>
             {displayedReviews.map((review, i) => (
-              <div 
+              <div
                 key={i}
                 className='w-full sm:w-[calc(50%-1.5rem)] lg:w-[calc(33.333%-1.5rem)] bg-white/5 backdrop-blur-xl border border-[rgba(212,175,55,0.2)] shadow-[0_20px_80px_-30px_rgba(0,0,0,0.9)] rounded-3xl p-6 md:p-8 flex flex-col transition duration-300 hover:-translate-y-1 hover:border-[#d4af37] hover:shadow-[0_20px_60px_-30px_rgba(212,175,55,0.2)] cursor-default reveal-on-scroll opacity-0 translate-y-12'
               >
@@ -356,13 +356,13 @@ export default function Home() {
                     <p className='text-white/50 text-xs'>{getTimeAgo(review.date, currentLang)}</p>
                   </div>
                 </div>
-                
+
                 <div className='flex gap-1 text-[#fbbc04] mb-4 text-xs'>
                   {[...Array(5)].map((_, idx) => (
                     <FontAwesomeIcon key={idx} icon={faStar} />
                   ))}
                 </div>
-                
+
                 <p className='text-white/75 font-light leading-relaxed italic relative text-sm md:text-[15px]'>
                   <span className='text-4xl text-[rgba(212,175,55,0.2)] font-serif absolute -top-4 -left-2'>"</span>
                   <span className='relative z-10'>
@@ -370,7 +370,7 @@ export default function Home() {
                   </span>
                 </p>
                 {currentLang !== 'hr' && review.textEn && (
-                  <button 
+                  <button
                     onClick={() => toggleTranslation(i)}
                     className="mt-4 text-xs font-semibold text-[#d4af37] hover:text-[#ffdf73] transition-colors duration-300 self-start inline-flex items-center"
                   >
@@ -386,7 +386,7 @@ export default function Home() {
       <section id="video-nastup" className="video-showcase pt-10 pb-10 sm:pb-30 scroll-mt-[80px] relative overflow-hidden">
         <SectionBackground variant="video" />
         <div className="container relative px-4 sm:px-6 mx-auto z-10">
-          
+
           <header className="section-header scroll-animate text-center mx-auto mb-10 sm:mb-16 px-4">
             <p className="section-subtitle">{m.home_video_subtitle()}</p>
             <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-white mb-4 sm:mb-6">
@@ -515,15 +515,15 @@ function Card({ title, badge, icon, image, video, poster, mediaPosition = "cente
         "animate-fadeInUp flex flex-col",
       ].join(" ")}
     >
-      { image && (
+      {image && (
         <div className={[
           "group z-999 relative overflow-hidden t-rounded-3xl border-b border-[rgba(212,175,55,0.2)] bg-white/5",
           "backdrop-blur-xl",
-          ].join(" ")}
+        ].join(" ")}
         >
-          <img 
-            src={image} 
-            alt={`${title} - DJ Vrana usluge`} 
+          <img
+            src={image}
+            alt={`${title} - DJ Vrana usluge`}
             className="w-full h-auto block aspect-[16/7] object-cover"
             style={{ objectPosition: mediaPosition }}
           />
@@ -603,7 +603,7 @@ function Card({ title, badge, icon, image, video, poster, mediaPosition = "cente
           <span className="text-xs font-medium tracking-wide text-white/50">
             {secondaryText}
           </span>
-          
+
           <LocalizedLink
             to={path}
             aria-label={m.home_card_aria_more({ title })}
@@ -623,31 +623,31 @@ function ServicesPremium() {
   const rest = services.filter((s) => !s.featured);
 
   return (
-      <div className="mt-12 grid grid-cols-1 gap-16 md:grid-cols-6">
-        {featured && (
-          <div className="md:col-span-3">
-            <Card key={featured.id} {...featured} />
-          </div>
-        )}
+    <div className="mt-12 grid grid-cols-1 gap-16 md:grid-cols-6">
+      {featured && (
+        <div className="md:col-span-3">
+          <Card key={featured.id} {...featured} />
+        </div>
+      )}
 
-        {rest[0] && (
-          <div className="md:col-span-3">
-            <Card key={rest[0].id} {...rest[0]} />
-          </div>
-        )}
+      {rest[0] && (
+        <div className="md:col-span-3">
+          <Card key={rest[0].id} {...rest[0]} />
+        </div>
+      )}
 
-        {rest[1] && (
-          <div className="md:col-span-3">
-            <Card key={rest[1].id} {...rest[1]} />
-          </div>
-        )}
+      {rest[1] && (
+        <div className="md:col-span-3">
+          <Card key={rest[1].id} {...rest[1]} />
+        </div>
+      )}
 
-        {rest[2] && (
-          <div className="md:col-span-3">
-            <Card key={rest[2].id} {...rest[2]} />
-          </div>
-        )}
-      </div>
+      {rest[2] && (
+        <div className="md:col-span-3">
+          <Card key={rest[2].id} {...rest[2]} />
+        </div>
+      )}
+    </div>
   );
 }
 
@@ -658,21 +658,21 @@ const getTimeAgo = (date: Date, locale: string) => {
   const now = new Date();
   const diffInDays = Math.floor((date.getTime() - now.getTime()) / (1000 * 3600 * 24));
   const diffInMonths = (date.getFullYear() - now.getFullYear()) * 12 + date.getMonth() - now.getMonth();
-  
+
   if (diffInMonths <= 0) {
     if (diffInDays > -7) {
       return rtf.format(diffInDays, 'day');
     }
     const weeks = Math.floor(diffInDays / 7);
     if (weeks > -4) {
-        return rtf.format(weeks, 'week');
+      return rtf.format(weeks, 'week');
     }
   }
-  
+
   if (diffInMonths > -12) {
     return rtf.format(diffInMonths, 'month');
   }
-  
+
   const years = Math.floor(diffInMonths / 12);
   return rtf.format(years, 'year');
 };

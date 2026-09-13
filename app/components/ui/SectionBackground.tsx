@@ -606,7 +606,7 @@ export const SectionBackground: React.FC<SectionBackgroundProps> = ({
                 <FloatingVinyl />
               </div>
               {/* Floating Concentric Rings - Bottom Left */}
-              <div className="absolute bottom-20 left-4 sm:left-10 lg:left-20 animate-float-slow opacity-70">
+              <div className="absolute bottom-20 left-4 sm:left-10 lg:left-20 animate-float-slow opacity-70 hidden md:block">
                 <FloatingConcentricRings />
               </div>
               {/* Floating Faceted Diamond - Mid Left */}

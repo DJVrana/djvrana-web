@@ -91,8 +91,8 @@ export default function Footer() {
             <ul className="flex flex-col gap-4">
               <li className="flex items-start gap-3 text-[#b8b8b8] text-[0.9rem] md:text-[1rem] leading-relaxed">
                 <FontAwesomeIcon icon={faSquarePhone} className="text-[#d4af37] text-[1.2rem] md:text-[1.4rem] mt-[2px]" />
-                <Link to="tel:+3850989582676" className="text-[#b8b8b8] transition-colors duration-300 hover:text-[#d4af37]">
-                  +385 098 958 2676
+                <Link to="tel:+385989582676" className="text-[#b8b8b8] transition-colors duration-300 hover:text-[#d4af37]">
+                  +385 98 958 2676
                 </Link>
               </li>
               <li className="flex items-start gap-3 text-[#b8b8b8] text-[0.9rem] md:text-[1rem] leading-relaxed break-all">

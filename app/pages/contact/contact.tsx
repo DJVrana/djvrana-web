@@ -197,7 +197,7 @@ const PremiumContact: React.FC = () => {
       "@id": `${currentContactUrl}#localbusiness`,
       "name": "DJ Vrana",
       "image": "https://djvrana.com/dj-vrana-og-image.png",
-      "telephone": "+3850989582676",
+      "telephone": "+385989582676",
       "email": "proslave.dj@gmail.com",
       "address": {
         "@type": "PostalAddress",
@@ -256,7 +256,7 @@ const PremiumContact: React.FC = () => {
                         </div>
                         <div>
                         <h3 className="text-xs md:text-sm uppercase tracking-widest text-gray-500 font-semibold mb-1">{m.contact_phone()}</h3>
-                        <p className="text-lg md:text-xl text-white font-light"><Link to="tel:+3850989582676" className="hover:text-[rgba(212,175,55,1)] transition-colors">+385 098 958 2676</Link></p>
+                        <p className="text-lg md:text-xl text-white font-light"><Link to="tel:+385989582676" className="hover:text-[rgba(212,175,55,1)] transition-colors">+385 98 958 2676</Link></p>
                         </div>
                     </div>
 

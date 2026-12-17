@@ -72,6 +72,8 @@
   "home_reviews_desc": "Recenzije preuzete s Google Maps",
   "home_reviews_see_translation": "Vidi prijevod",
   "home_reviews_see_original": "Vidi original",
+  "home_reviews_btn_all": "Sve recenzije na Googleu",
+  "home_reviews_btn_all_aria": "Otvori sve recenzije DJ Vrane na Google Mapsu (nova kartica)",
   "home_cta_title": "Spremni za nezaboravno iskustvo?",
   "home_cta_desc": "Kontaktirajte me danas i razgovarajmo o Vašim potrebama. Zajedno ćemo stvoriti glazbeno iskustvo koje će Vaš događaj učiniti jedinstvenim i nezaboravnim.",
   "home_cta_btn": "Kontaktiraj Me",

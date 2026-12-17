@@ -72,6 +72,8 @@
   "home_reviews_desc": "Reviews taken from Google Maps",
   "home_reviews_see_translation": "See translation",
   "home_reviews_see_original": "See original",
+  "home_reviews_btn_all": "All reviews on Google",
+  "home_reviews_btn_all_aria": "Open all DJ Vrana reviews on Google Maps (new tab)",
   "home_cta_title": "Ready for an Unforgettable Experience?",
   "home_cta_desc": "Contact me today and let's discuss your needs. Together we will create a musical experience that will make your event unique and unforgettable.",
   "home_cta_btn": "Contact Me",

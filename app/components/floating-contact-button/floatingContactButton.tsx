@@ -40,7 +40,7 @@ function FloatingContactButton() {
         
         {/* Direct Call Button */}
         <a 
-          href="tel:+3850989582676" 
+          href="tel:+385989582676" 
           className="md:hidden flex items-center gap-2 bg-gradient-to-r from-[color:var(--color-accent-gold)] to-[#ffdf73] text-black px-4 py-3 rounded-full shadow-lg hover:scale-105 hover:shadow-[color:var(--color-accent-gold)]/40 hover:shadow-xl transition-all duration-300 group"
           title="Nazovi direktno"
         >
